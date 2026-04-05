@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Nunito&display=swap" rel="stylesheet">
+        <link rel="icon" href="./images/2048-logo.png">
+        <link rel="stylesheet" href="./css/styles.css">
+        <title>2048</title>
+    </head>
+
+    <body>
+        <div class="main">
+            <div class="header">            
+                <div class="logo">
+                    <img src="./images/2048-logo.png" alt="2048 logo">
+                </div>
+
+                <div class="score-container">
+                    <div class="score-box">
+                        <p class="score-label">Score</p>
+                        <p id="currentScore">0</p>
+                    </div>
+
+                    <div class="score-box">
+                        <p class="score-label">Best</p>
+                        <p id="bestScore">0</p>
+                    </div>
+
+                    <div class="score-box">
+                        <p class="score-label">Max Tile</p>
+                        <p id="highestTile">0</p>
+                    </div>
+
+                    <div class="score-box">
+                        <p class="score-label">Moves</p>
+                        <p id="Moves">0</p>
+                    </div>
+                </div>
+
+                <div>
+                    <button class="actionButton startButton" id="actionButton">Start Game</button>
+                </div>
+            </div>
+
+            <div class="game-board">
+                <div class="board-grid">
+                    <div class="tile-container">
+                        <div class="tile"></div>
+                        <div class="tile"></div>
+                        <div class="tile"></div>
+                        <div class="tile"></div>
+                        <div class="tile"></div>
+                        <div class="tile"></div>
+                        <div class="tile"></div>
+                        <div class="tile"></div>
+                        <div class="tile"></div>
+                        <div class="tile"></div>
+                        <div class="tile"></div>
+                        <div class="tile"></div>
+                        <div class="tile"></div>
+                        <div class="tile"></div>
+                        <div class="tile"></div>
+                        <div class="tile"></div>
+                    </div>  
+                </div>  
+            </div>
+
+            <div class="footer">
+                <div>"How to play:" use arrow keys to merge tiles. Reach 2048!</div>
+                <div>NMVR © 2026. All rights reserved</div>
+            </div>
+        </div>
+
+        <!-- Game Over/Game Won pop up -->
+        <div id="overlay" class="overlay hidden">
+            <div class="overlay-content">
+                <div class="closePopUp-Button" onclick="closePopUp()">×</div>
+                <div id="gameEndStatus"></div>
+                <div class="gameMessageText">
+                    <h2 id="gameMessage">Game Over</h2>
+                </div>
+            </div>
+        </div>
+        
+        <script src="js/game.js"></script>
+        <!-- <script src="https://cdn.jsdelivr.net/npm/eruda"></script>
+        <script>eruda.init();</script> --> 
+        <!-- You’ll instantly get console logs on mobile screen -->
+
+    </body>
+</html>

@@ -1,0 +1,327 @@
+body {
+
+    min-height: 100vh;        /* instead of height: 100vh */
+    min-height: 100dvh;       /* dvh = dynamic viewport height, accounts for mobile browser chrome */
+
+    position: relative;
+    margin: 0;
+    font-family: "Nunito", sans-serif;
+    background: #faf8ef; 
+    display: flex;
+    justify-content: center;   /* horizontal center */
+    /* align-items: center;        vertical center */
+}
+
+.main {
+    display: flex;
+    flex-direction: column;
+    max-width: 800px;
+    width: 100%;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+/* Header - logo + Score containers + Action Button */
+    .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+    }
+
+    /* Logo */
+        .logo img {
+            height: 60px;
+            width: auto;
+            display: block;
+        }
+    /* Logo */
+
+    /* Score containers */
+        .score-container {
+            display: flex;
+            justify-content: center;
+            /* flex: 1;   takes remaining space - redundant */
+            gap: 10px;
+            /* width: fit-content;   shrink to content - redundant : flex does the same: by shrinking the content  */
+        }
+
+        .score-box p {
+            margin: 0;
+        }
+
+        .score-box:hover {
+            transform: scale(1.1);
+            transition: transform 0.15s ease;
+        }
+
+        .score-container .score-box {
+            border: 2px solid;
+            border-color: #776e65;
+            border-radius: 5px;
+            padding:10px;
+            margin: 0;
+            text-align: center;
+            font-weight: 900;
+        }
+    /* Score containers */
+
+    /* Action Button - start/Reset/Replay */
+
+        .actionButton {
+            border: none;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+
+        .actionButton:hover {
+            transform: scale(1.05);
+        }
+
+        .actionButton:active {
+            transform: scale(0.95);
+        }
+
+        .startButton {
+            background-color: #4CAF50;
+        }
+
+        .startButton:hover {
+            background-color: #43a047;
+        }
+
+        .resetButton {
+            background-color: #ff9800;
+        }
+
+        .resetButton:hover {
+            background-color: #fb8c00;
+        }
+
+        .replayButton {
+            background-color: #3b82f6;
+        }
+
+        .replayButton:hover {
+            background-color: #2563eb;
+        }
+    /* Action Button - start/Reset/Replay */
+/* Header - logo + Score containers + Action Button */
+
+/* Game board */
+    .game-board {
+        display: flex;
+        justify-content: center;
+    }
+
+    .board-grid {
+        background-color: #776e65;
+        border-radius: 12px;
+        padding: 5px; /* space around tiles */
+        display: inline-block; /* shrink-wrap around grid */
+        /* box-shadow: 
+            0 8px 20px rgba(0,0,0,0.15),   outer shadow
+            inset 0 2px 5px rgba(255,0,0,0.2); subtle inner highlight */
+    }
+
+    .tile-container {
+        display: grid;
+        grid-template-columns: repeat(4, 120px);
+        gap: 10px;
+        padding: 5px;
+        justify-content: center;
+    }
+
+    .tile {
+        width: 120px;
+        height: 120px;
+        background: #cdc1b4;
+        border: none;
+        border-radius: 5px;
+    }
+
+    .tile-img {
+    width: 100%;
+    height: 100%;
+    /* object-fit: fill; default browser behavior */
+    border-radius: 4px;
+    }
+/* Game board */
+
+/* Footer */
+    .footer {
+        display: flex;
+        align-items: center;
+        flex-direction:column;
+        font-size:x-small;
+        font-weight: bold;
+        gap:10px;
+        margin: 10px;
+    }
+
+    .footer div:first-child {
+        font-size: 14px;
+        color: #8A00C4;
+    }
+
+    .footer div:last-child {
+        font-size: 12px;
+        color: #888;
+    }
+/* Footer */
+
+/* over lay content */
+    .overlay {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        position: fixed; 
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.6);
+
+        z-index: 999;
+    }
+
+    .overlay-content {
+        position: relative;
+        background: white;
+        padding: 50px 150px;
+        border-radius: 10px;
+        /* text-align: center; */
+
+        display: flex;
+        gap:10px;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .closePopUp-Button {
+        position: absolute;  /* ← enables top/right */
+        top: 10px;
+        right: 10px;
+
+        width: 20px;         /* ← fixed size makes border-radius: 50% a circle */
+        height: 20px;
+        
+        background-color: red;
+        border-radius: 50%;
+
+        text-align: center; /* works horizontal not vertical or flex below any one(both x and y axis) */
+
+        /*display: flex;        ← centers the × inside 
+        align-items: center;
+        justify-content: center; */
+
+        color: white;
+        font-weight: 900;
+        font-size: 14px;
+        cursor: pointer;
+        padding: 5px;
+    }
+
+    .closePopUp-Button:hover {
+        background-color: rgb(220, 0, 0);
+        font-weight: 900;
+        transform: scale(1.1);
+    }
+/* over lay content */
+
+/* Shake */
+    @keyframes shake {
+        0% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        50% { transform: translateX(5px); }
+        75% { transform: translateX(-5px); }
+        100% { transform: translateX(0); }
+    }
+
+    .shake {
+        animation: shake 0.3s linear;
+    }
+/* Shake */
+
+/* Responsive web design */
+
+    @media (max-width: 1024px) {
+    }  /* small laptops */
+
+    @media (max-width: 768px) {
+        .header {
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+        }
+        .tile-container {
+            grid-template-columns: repeat(4, 90px);
+            gap: 7px;
+        }
+        .tile {
+            width: 90px;
+            height: 90px;  
+        }
+        .score-container .score-box {
+            padding: 6px 8px;
+            font-size: 12px;
+        }
+        .overlay-content {
+            padding: 30px 30px;
+            width: 60%;
+        }
+    }  /* small mobiles / tablets / large phones */
+
+    @media (max-width: 480px) {
+    .tile-container {
+        grid-template-columns: repeat(4, 70px);
+        gap: 6px;
+    }
+    .tile {
+        width: 70px;
+        height: 70px;
+    }
+    .game-board {
+        grid-template-columns: repeat(4, 70px);
+        gap: 6px;
+        margin-top: -60px; /* ← pulls board up on small phones */
+    }
+    } /* small phones */
+
+/* Responsive web design */
+
+/* Animations for Merge and Spawning new tiles */
+
+    /* Spawn animation (new tile appearing): */
+        @keyframes tileSpawn {
+        0%   { transform: scale(0);   opacity: 0; }
+        80%  { transform: scale(1); opacity: 1; }
+        100% { transform: scale(1);   opacity: 1; }
+        }
+
+        .tile-new {
+        animation: tileSpawn 0.3s ease;
+        }
+    /* Spawn animation (new tile appearing): */
+
+    /* Merge pulse (tile just doubled): */
+        @keyframes tileMerge {
+        0%   { transform: scale(1);   }
+        50%  { transform: scale(1.3); }
+        100% { transform: scale(1);   }
+        }
+
+        .tile-merge {
+        animation: tileMerge 0.4s ease;
+        }
+    /* Merge pulse (tile just doubled): */
+
+/* Animations for Merge and Spawning new tiles */
