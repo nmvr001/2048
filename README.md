@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!-- Correct Structure for a Pure Frontend 2048 Game
 
 game-2048
@@ -1018,3 +1019,7 @@ Click create repository
 
 get to your project repo
 
+=======
+# 2048
+A 2048 tile game built with vanilla HTML, CSS and JavaScript
+>>>>>>> 86d00a8352e3b56aa6144c70175a0a51f99a9d9f
