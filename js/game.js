@@ -71,10 +71,10 @@ function renderBoard() {
   tiles.forEach((tile, index) => {
     let value = gameState.board[index];
     
-    // console.log("tile:", tile); returns <div class="tile"></div> or <div class="tile"><img src="./images/2.JPG" class="tile-img"></div>(after .innerHTML from below line)
+    // console.log("tile:", tile); returns <div class="tile"></div> or <div class="tile"><img src="./images/2.jpg" class="tile-img"></div>(after .innerHTML from below line)
 
     if (value === 0) { tile.innerHTML = ""; } // .contextArea - Treats everything as plain text ::: <b>hi</b> - is rendered as same in html where .innerHTML will render it as bold hi
-    else { tile.innerHTML = `<img src="./images/${value}.JPG" class="tile-img">`; }
+    else { tile.innerHTML = `<img src="./images/${value}.jpg" class="tile-img">`; }
 
     if (gameState.lastMergedRows.includes(index)) {
 
